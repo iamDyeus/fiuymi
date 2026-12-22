@@ -1,0 +1,30 @@
+[package]
+name = "pane"
+version = "0.3.0"
+edition = "2021"
+
+[lib]
+name = "pane_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "browser"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-tabview = { path = "plugins/tabview" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+# Child webviews (one per tab) sit behind Tauri's "unstable" flag and only exist on desktop.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri = { version = "2.13", features = ["unstable"] }
+
+[profile.release]
+strip = true
+lto = "thin"

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Browser</title>
+  <script src="look.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="back" viewBox="0 0 20 20"><path d="M16 10H4.5M9.5 5l-5 5 5 5"/></symbol>
+    <symbol id="forward" viewBox="0 0 20 20"><path d="M4 10h11.5M10.5 5l5 5-5 5"/></symbol>
+    <symbol id="reload" viewBox="0 0 20 20"><path d="M15.5 8A6 6 0 1 0 16 11M16 4v4.2h-4.2"/></symbol>
+    <symbol id="stop" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+    <symbol id="globe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c4.5 4 4.5 9 0 13M10 3.5c-4.5 4-4.5 9 0 13"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 3.2l2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8L3.1 8.2l4.8-.6z"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 20 20"><circle cx="8.8" cy="8.8" r="5.2"/><path d="M12.7 12.7L17 17"/></symbol>
+    <symbol id="pencil" viewBox="0 0 20 20"><path d="M4 16l.8-3.4 8.5-8.5a1.5 1.5 0 0 1 2.1 0l.5.5a1.5 1.5 0 0 1 0 2.1l-8.5 8.5z"/></symbol>
+    <symbol id="menu" viewBox="0 0 20 20"><path d="M3.5 7h13M3.5 13h13"/></symbol>
+    <symbol id="minimize" viewBox="0 0 20 20"><path d="M5 10.5h10"/></symbol>
+    <symbol id="maximize" viewBox="0 0 20 20"><rect x="5.5" y="5.5" width="9" height="9" rx="1"/></symbol>
+    <symbol id="restore" viewBox="0 0 20 20"><rect x="4.5" y="7.5" width="8" height="8" rx="1"/><path d="M7.5 7.5V5.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/></symbol>
+    <symbol id="swap-image" viewBox="0 0 20 20"><path d="M16.5 9V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h4M3.5 13l3.5-3.5 3 3"/><circle cx="12.5" cy="7.5" r="1.2"/><path d="M12 14.5h5.5M15.5 12.5l2 2-2 2"/></symbol>
+    <symbol id="settings" viewBox="0 0 20 20"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></symbol>
+  </svg>
+
+  <header id="bar">
+    <div id="strip" data-tauri-drag-region>
+      <div id="tabs" role="tablist"></div>
+      <button id="new-tab" class="icon" aria-label="New tab"><svg><use href="#plus"/></svg></button>
+      <div id="drag" data-tauri-drag-region></div>
+      <div id="frame" hidden>
+        <button data-frame="minimize" aria-label="Minimise"><svg><use href="#minimize"/></svg></button>
+        <button data-frame="maximize" aria-label="Maximise"><svg><use id="maximize-icon" href="#maximize"/></svg></button>
+        <button data-frame="close" aria-label="Close window"><svg><use href="#stop"/></svg></button>
+      </div>
+    </div>
+    <form id="toolbar">
+      <button type="button" id="go-back" class="icon" aria-label="Back"><svg><use href="#back"/></svg></button>
+      <button type="button" id="go-forward" class="icon" aria-label="Forward"><svg><use href="#forward"/></svg></button>
+      <button type="button" id="refresh" class="icon" aria-label="Reload"><svg><use href="#reload"/></svg></button>
+      <label id="omnibox">
+        <svg><use href="#globe"/></svg>
+        <span id="pretty" aria-hidden="true"></span>
+        <input id="address" type="text" inputmode="url" enterkeyhint="go" aria-label="Address"
+          placeholder="Search or type a URL" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <span id="notice" role="status"></span>
+        <button type="button" id="star-page" class="icon small" aria-label="Add this page to shortcuts" title="Add this page to shortcuts"><svg><use href="#star"/></svg></button>
+      </label>
+      <button type="button" id="pick-image" class="icon" aria-label="Replace an image (F12)" title="Replace an image (F12)" hidden><svg><use href="#swap-image"/></svg></button>
+      <button type="button" id="open-settings" class="icon" aria-label="Settings" title="Settings"><svg><use href="#settings"/></svg></button>
+    </form>
+  </header>
+
+  <main id="start">
+    <nav id="rail" aria-label="Start page">
+      <button data-do="labels" aria-label="Show labels"><svg><use href="#menu"/></svg><span>Hide labels</span></button>
+      <button data-do="search" aria-label="Search"><svg><use href="#search-icon"/></svg><span>Search</span></button>
+      <button data-do="shortcut" aria-label="Add shortcut"><svg><use href="#star"/></svg><span>Add shortcut</span></button>
+      <button data-do="customise" aria-label="Customise"><svg><use href="#pencil"/></svg><span>Customise</span></button>
+      <button data-do="settings" aria-label="Settings"><svg><use href="#settings"/></svg><span>Settings</span></button>
+    </nav>
+
+    <div id="scene">
+      <h1 id="wordmark">browser</h1>
+      <form id="finder">
+        <svg><use href="#search-icon"/></svg>
+        <input id="find" type="text" enterkeyhint="go" aria-label="Search or type a URL" placeholder="Search or type a URL"
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="icon" aria-label="Go"><svg><use href="#forward"/></svg></button>
+      </form>
+      <div id="shortcuts"></div>
+      <button id="customise" class="icon" aria-label="Customise this page" title="Customise this page"><svg><use href="#pencil"/></svg></button>
+    </div>
+
+    <aside id="panel" aria-label="Customise" hidden>
+      <div class="row head">
+        <h2>Customise</h2>
+        <button type="button" class="icon" id="close-panel" aria-label="Close"><svg><use href="#stop"/></svg></button>
+      </div>
+      <h3>Theme</h3>
+      <div class="segments" id="themes">
+        <button data-theme-is="dark">Dark</button><button data-theme-is="light">Light</button><button data-theme-is="system">Device</button>
+      </div>
+      <h3>Background</h3>
+      <div id="scenes">
+        <button data-scene="dusk">Dusk</button>
+        <button data-scene="dunes">Dunes</button>
+        <button data-scene="alpine">Alpine</button>
+        <button data-scene="none">Plain</button>
+      </div>
+      <button type="button" class="text" id="pick-photo">Use your own photo</button>
+      <input type="file" id="photo" accept="image/*" hidden>
+      <h3>Shortcuts</h3>
+      <ul id="shortcut-list"></ul>
+      <button type="button" class="text" id="add-shortcut">Add shortcut</button>
+    </aside>
+
+    <dialog id="shortcut-dialog">
+      <form method="dialog">
+        <h2>Add shortcut</h2>
+        <label>Name <input id="shortcut-name" maxlength="40" autocomplete="off"></label>
+        <label>Address <input id="shortcut-address" inputmode="url" required autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <div class="row actions"><button class="primary" value="save">Add</button><button class="text" value="cancel" formnovalidate>Cancel</button></div>
+      </form>
+    </dialog>
+  </main>
+
+  <main id="settings-page" hidden>
+    <form id="settings-form">
+      <h1>Settings</h1>
+
+      <section>
+        <div class="row head">
+          <h2>Display addresses</h2>
+          <label class="switch"><input type="checkbox" id="masking" aria-label="Use display addresses"><span></span></label>
+        </div>
+        <p>The address bar shows the display address while the real site loads. Subdomains and paths carry over, so <b>app.</b> and <b>/signin</b> keep working. Switching this off also brings back the original text and images.</p>
+        <div id="rules"></div>
+        <button type="button" id="add-rule" class="text">Add site</button>
+      </section>
+
+      <section>
+        <h2><label for="search">Search with</label></h2>
+        <select id="search">
+          <option value="https://www.google.com/search?q=%s">Google</option>
+          <option value="https://duckduckgo.com/?q=%s">DuckDuckGo</option>
+          <option value="https://www.bing.com/search?q=%s">Bing</option>
+        </select>
+      </section>
+
+      <p id="settings-error" role="alert"></p>
+      <div class="row actions">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="close-settings" class="text">Cancel</button>
+      </div>
+    </form>
+  </main>
+
+  <template id="rule">
+    <fieldset class="rule">
+      <label>Real site
+        <span class="secret"><input name="real" type="password" placeholder="myappdomain.com" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="text reveal">Show</button></span>
+      </label>
+      <label>Display address
+        <input name="alias" type="text" inputmode="url" placeholder="stealth-startup.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <button type="button" class="text remove">Remove</button>
+      <div class="swaps">
+        <h3>Replace text on this site</h3>
+        <div class="texts"></div>
+        <button type="button" class="text add-text">Add text</button>
+        <h3>Replaced images</h3>
+        <ul class="images"></ul>
+        <p>Open the site, then press F12 or the image button next to Settings, and choose a logo or picture.</p>
+      </div>
+    </fieldset>
+  </template>
+  <template id="text-row">
+    <div class="text-row">
+      <input name="find" type="password" aria-label="Text on the site" placeholder="Real app name" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <svg><use href="#forward"/></svg>
+      <input name="replace" type="text" aria-label="Show this instead" placeholder="Show this instead" autocomplete="off" spellcheck="false">
+      <button type="button" class="icon" aria-label="Remove this text"><svg><use href="#stop"/></svg></button>
+    </div>
+  </template>
+  <script src="main.js"></script>
+</body>
+</html>
