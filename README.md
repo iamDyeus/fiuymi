@@ -1,24 +1,42 @@
-# Browser
+# FakeItUntilYouMakeIt
+A small tabbed browser that shows a display address of your choice while the real site loads.
 
-A small tabbed browser that shows a display address of your choice while your real site loads.
 
-You set `myappdomain.com` → `stealth-startup.com` once. After that:
+## Features
 
-| What loads | What the address bar shows |
-| --- | --- |
-| `myappdomain.com` | `stealth-startup.com` |
-| `app.myappdomain.com/signin` | `app.stealth-startup.com/signin` |
-| `othersite.com/?next=https://myappdomain.com` | `othersite.com/?next=https://stealth-startup.com` |
+![Show any address you like](https://github.com/user-attachments/assets/a05c7432-51a1-4663-8e81-3ec1bead680d)
 
-It works in both directions: type `app.stealth-startup.com/signin` and the real page opens. Every other site shows its normal address.
+![Cover your logo and name](https://github.com/user-attachments/assets/87ffde98-5a9e-4094-8c19-a66c86456fa7)
 
-## Get installers without installing anything
+![Shortcuts, themes and backgrounds](https://github.com/user-attachments/assets/1f641431-844d-441d-af48-a1fc750f9984)
 
-1. Create a **private** GitHub repository and push this folder to its `main` branch.
-2. Open the **Actions** tab and wait for **Build** to finish.
-3. Download `browser-Windows`, `browser-macOS`, `browser-Linux` or `browser-android` from the run page.
 
-On the tablet, open the `.apk` and allow installing from that source. The desktop installers are unsigned, so Windows and macOS warn on first launch.
+
+## How to use it
+
+### Step 1: open Settings
+<img width="1800" height="1073" alt="5eefa606-1f1c-4602-bd1b-1b515e2673d8" src="https://github.com/user-attachments/assets/3f0d7dc7-e8a2-49a8-bbba-9513dfd05df1" />
+
+
+### Step 2: enter both addresses and save
+<img width="1800" height="1896" alt="3dcc4d42-7bae-4a8d-9697-e5fc8cc9f58e" src="https://github.com/user-attachments/assets/39b2c2da-25f3-4601-b250-bd9c37023b4b" />
+
+
+### Step 3: open the address you picked
+<img width="1800" height="1151" alt="cf2d362e-1b93-4be2-968f-e7b2c113a1bc" src="https://github.com/user-attachments/assets/1adf75ff-9f51-4735-ba20-ebeaca0adee2" />
+
+
+### Step 4: replace your app name
+<img width="1800" height="1083" alt="407da900-b24b-485d-9856-39ea2d6b062c" src="https://github.com/user-attachments/assets/df17913d-2fdd-4ac3-990e-49219360d825" />
+
+### Step 5: press F12 and click your logo
+<img width="1800" height="1380" alt="1442c429-b34c-4802-8779-82ac2e0664ae" src="https://github.com/user-attachments/assets/c0194ff7-3cd2-40ac-98a3-67cbf96c0d95" />
+
+
+### Step 6: ready to demo
+<img width="1800" height="1343" alt="a21bd473-ff42-49d5-ad11-e61e10c961b3" src="https://github.com/user-attachments/assets/70e66369-1340-42d7-af06-9c6b4c9c2407" />
+
+
 
 ## Build it yourself
 
@@ -75,7 +93,7 @@ The app controls the address bar, tab titles, the start page, and "can't be reac
 - Pop-up windows open as tabs, so sign-in flows that need a pop-up to talk to its parent won't finish. Use the redirect version. Google also blocks sign-in inside embedded browsers.
 - Camera, microphone and location are not available to pages on Android.
 - If the display address belongs to a real site, you can't visit that site in this app while the rule is on.
-- Names of well-known companies, banks and governments are refused as display addresses. The list is in `mask.rs`.
+- Names of well-known companies, banks and governments are refused as display addresses. The list is in `mask.rs`. (though you can change it lol)
 
 ## Code map
 
